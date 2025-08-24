@@ -1,11 +1,45 @@
 {
-  "name": "wechat-sdk",
-  "module": "index.ts",
+  "name": "@wechat/oauth-sdk",
+  "version": "1.0.0",
+  "description": "微信服务号 OAuth SDK - 提供完整的网页授权功能",
+  "main": "./lib/index.js",
+  "module": "./lib/index.mjs",
+  "types": "./lib/index.d.ts",
   "type": "module",
-  "devDependencies": {
-    "@types/bun": "latest"
+  "scripts": {
+    "build": "bun run build:clean && bun run build:esm && bun run build:cjs && bun run build:types",
+    "build:clean": "rm -rf lib",
+    "build:esm": "bun build ./src/index.ts --outdir ./lib --format esm --target node --outfile ./lib/index.mjs",
+    "build:cjs": "bun build ./src/index.ts --outdir ./lib --format cjs --target node --outfile ./lib/index.js",
+    "build:types": "tsc --emitDeclarationOnly --declaration --outDir lib",
+    "test": "bun test",
+    "prepublishOnly": "bun run build"
   },
-  "peerDependencies": {
+  "files": [
+    "lib",
+    "README.md"
+  ],
+  "keywords": [
+    "wechat",
+    "weixin",
+    "oauth",
+    "sdk",
+    "微信",
+    "服务号",
+    "公众号",
+    "网页授权"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/bun": "latest",
     "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/wechat-oauth-sdk.git"
   }
 }
