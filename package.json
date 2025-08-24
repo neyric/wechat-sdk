@@ -2,17 +2,18 @@
   "name": "@wechat/oauth-sdk",
   "version": "1.0.0",
   "description": "微信服务号 OAuth SDK - 提供完整的网页授权功能",
-  "main": "./lib/index.js",
+  "main": "./lib/index.cjs",
   "module": "./lib/index.mjs",
   "types": "./lib/index.d.ts",
   "type": "module",
   "scripts": {
     "build": "bun run build:clean && bun run build:esm && bun run build:cjs && bun run build:types",
     "build:clean": "rm -rf lib",
-    "build:esm": "bun build ./src/index.ts --outdir ./lib --format esm --target node --outfile ./lib/index.mjs",
-    "build:cjs": "bun build ./src/index.ts --outdir ./lib --format cjs --target node --outfile ./lib/index.js",
-    "build:types": "tsc --emitDeclarationOnly --declaration --outDir lib",
+    "build:esm": "bun build ./src/index.ts --format esm --target node --outfile ./lib/index.mjs",
+    "build:cjs": "bun build ./src/index.ts --format cjs --target node --outfile ./lib/index.cjs",
+    "build:types": "tsc -p tsconfig.build.json",
     "test": "bun test",
+    "test:sdk": "bun run test-sdk.ts",
     "prepublishOnly": "bun run build"
   },
   "files": [
