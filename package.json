@@ -1,5 +1,5 @@
 {
-  "name": "@wechat/oauth-sdk",
+  "name": "@neyric_w/wechat-sdk",
   "version": "1.0.0",
   "description": "微信服务号 OAuth SDK - 提供完整的网页授权功能",
   "main": "./lib/index.cjs",
@@ -30,8 +30,15 @@
     "公众号",
     "网页授权"
   ],
-  "author": "",
+  "author": "Neyric <finegn@outlook.com>",
   "license": "MIT",
+  "homepage": "https://github.com/neyric/wechat-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/neyric/wechat-sdk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "devDependencies": {
     "@types/bun": "latest",
     "typescript": "^5.0.0"
@@ -41,6 +48,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/wechat-oauth-sdk.git"
+    "url": "git+https://github.com/neyric/wechat-sdk.git"
   }
 }

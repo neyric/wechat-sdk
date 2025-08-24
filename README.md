@@ -1,14 +1,76 @@
-# 微信服务号 API SDK 开发计划 (第一期: OAuth 模块)
+# wechat-oauth-sdk
 
-## 项目目标
+[![npm version](https://img.shields.io/npm/v/wechat-oauth-sdk.svg)](https://www.npmjs.com/package/wechat-oauth-sdk)
+[![license](https://img.shields.io/npm/l/wechat-oauth-sdk.svg)](https://github.com/yourusername/wechat-oauth-sdk/blob/main/LICENSE)
 
-创建一个完整的微信服务号 API SDK，提供所有服务号 API 的 TypeScript 封装。**第一期专注于网页授权 (OAuth) 功能**，后续将扩展到消息推送、菜单管理、素材管理、用户管理等完整 API 覆盖。
+一个简单易用的微信服务号 OAuth SDK，提供完整的网页授权功能，使用 TypeScript 编写，支持 ESM 和 CommonJS。
 
-### 第一期范围：OAuth 模块
-- **网页授权流程**：生成授权链接 → 获取 code → 换取 access_token → 获取用户信息
-- **令牌管理**：access_token 刷新和验证
-- **用户信息获取**：支持 snsapi_base 和 snsapi_userinfo 两种授权范围
-- **工具函数**：微信浏览器检测、URL 参数解析等辅助功能
+## 特性
+
+- 🚀 **简单易用** - 清晰的 API 设计，开箱即用
+- 📦 **双格式支持** - 同时支持 ESM 和 CommonJS
+- 🔒 **类型安全** - 完整的 TypeScript 类型定义
+- ⚡ **轻量级** - 无外部依赖，体积小巧
+- 🛠️ **模块化** - 按功能模块组织，按需使用
+- ✅ **测试覆盖** - 完整的单元测试
+
+## 安装
+
+```bash
+npm install wechat-oauth-sdk
+# 或
+yarn add wechat-oauth-sdk
+# 或
+pnpm add wechat-oauth-sdk
+# 或
+bun add wechat-oauth-sdk
+```
+
+## 快速开始
+
+```typescript
+import { WechatSDK, WeChatScope } from 'wechat-oauth-sdk';
+
+// 初始化 SDK
+const wxsdk = new WechatSDK('your_app_id', 'your_app_secret');
+
+// 生成授权链接
+const authUrl = wxsdk.auth.getAuthURL({
+  redirectUri: 'https://your-domain.com/callback',
+  scope: WeChatScope.USERINFO,
+  state: 'custom_state'
+});
+
+// 处理回调
+const params = wxsdk.utils.parseCallback(callbackUrl);
+if (params.code) {
+  // 获取 access_token
+  const tokenData = await wxsdk.auth.code2Session(params.code);
+  
+  // 获取用户信息
+  const userInfo = await wxsdk.user.getUserInfo(
+    tokenData.access_token,
+    tokenData.openid
+  );
+}
+```
+
+## 功能模块
+### 授权模块 (auth)
+- `getAuthURL()` - 生成授权链接
+- `code2Session()` - code 换取 access_token
+- `refreshToken()` - 刷新访问令牌
+- `validateToken()` - 验证令牌有效性
+
+### 用户模块 (user)
+- `getUserInfo()` - 获取用户信息
+
+### 工具模块 (utils)
+- `parseCallback()` - 解析回调参数
+- `isWeChatBrowser()` - 检测微信浏览器
+- `generateRandomString()` - 生成随机字符串
+- `isValidOpenId()` - 验证 OpenID 格式
+- `formatAvatarUrl()` - 格式化头像 URL
 
 ### 第一期微信 API 映射
 
