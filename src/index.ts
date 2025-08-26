@@ -9,6 +9,7 @@ export { UtilsModule } from './modules/UtilsModule';
 export * from './types/common';
 export * from './types/auth';
 export * from './types/user';
+export * from './types/errors';
 
 import { WechatSDK } from './core/WechatSDK';
 export default WechatSDK;

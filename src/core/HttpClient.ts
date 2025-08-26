@@ -1,3 +1,5 @@
+import { WechatError, WechatErrorType, WechatErrorCode, createApiError, createNetworkError } from '../types/errors';
+
 export interface HttpClientConfig {
   baseURL?: string;
   timeout?: number;
@@ -48,21 +50,72 @@ export class HttpClient {
       const responseData = await response.json();
 
       if (responseData.errcode && responseData.errcode !== 0) {
-        throw new Error(`微信 API 错误: ${responseData.errmsg} (错误码: ${responseData.errcode})`);
+        throw createApiError(
+          responseData.errcode,
+          responseData.errmsg || '未知API错误',
+          {
+            method,
+            url: requestURL,
+            params,
+            headers
+          }
+        );
       }
 
       return responseData;
     } catch (error) {
       clearTimeout(timeoutId);
       
-      if (error instanceof Error) {
-        if (error.name === 'AbortError') {
-          throw new Error(`请求超时 (${this.timeout}ms)`);
-        }
+      // 如果已经是WechatError，直接抛出
+      if (error instanceof WechatError) {
         throw error;
       }
       
-      throw new Error('请求失败');
+      if (error instanceof Error) {
+        if (error.name === 'AbortError') {
+          throw new WechatError(
+            `请求超时 (${this.timeout}ms)`,
+            WechatErrorCode.TIMEOUT,
+            WechatErrorType.TIMEOUT_ERROR,
+            {
+              originalError: error,
+              requestInfo: {
+                method,
+                url: requestURL,
+                params,
+                headers
+              }
+            }
+          );
+        }
+        
+        // 网络错误
+        throw createNetworkError(
+          `网络请求失败: ${error.message}`,
+          error,
+          {
+            method,
+            url: requestURL,
+            params,
+            headers
+          }
+        );
+      }
+      
+      // 未知错误
+      throw new WechatError(
+        '请求失败: 未知错误',
+        WechatErrorCode.INTERNAL_SERVER_ERROR,
+        WechatErrorType.UNKNOWN_ERROR,
+        {
+          requestInfo: {
+            method,
+            url: requestURL,
+            params,
+            headers
+          }
+        }
+      );
     }
   }
 
