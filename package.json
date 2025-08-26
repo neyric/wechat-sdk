@@ -1,11 +1,18 @@
 {
   "name": "@neyric_w/wechat-sdk",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "微信服务号 OAuth SDK - 提供完整的网页授权功能",
   "main": "./lib/index.cjs",
   "module": "./lib/index.mjs",
   "types": "./lib/index.d.ts",
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.mjs",
+      "require": "./lib/index.cjs"
+    }
+  },
   "scripts": {
     "build": "bun run build:clean && bun run build:esm && bun run build:cjs && bun run build:types",
     "build:clean": "rm -rf lib",
